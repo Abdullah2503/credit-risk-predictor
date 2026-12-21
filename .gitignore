@@ -1,0 +1,23 @@
+# Data & local artifacts (never commit raw datasets or trained binaries)
+data/*.csv
+data/*.parquet
+data/*.zip
+artifacts/
+
+# Python / virtual environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Notebooks & testing
+.ipynb_checkpoints/
+.pytest_cache/
+.coverage
+
+# Environment & OS
+.env
+.DS_Store
+Thumbs.db
