@@ -1,0 +1,25 @@
+# Version control & local envs
+.git/
+.gitignore
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+
+# Raw data, exploration, and tests not needed in serving image
+data/
+notebooks/
+tests/
+
+# Exclude large/non-serving artifacts (keep only lgbm_pipeline.joblib & threshold_config.json)
+artifacts/eda/
+artifacts/explain/
+artifacts/models/baseline_logreg.joblib
+artifacts/models/logreg_engineered_pipeline.joblib
+artifacts/metrics/lgbm_oof_predictions.csv
+artifacts/metrics/baseline_metrics.json
+artifacts/metrics/model_comparison.json
+*.png

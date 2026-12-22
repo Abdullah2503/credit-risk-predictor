@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: credit-risk-predictor
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: MODEL_PATH
+        value: /app/artifacts/models/lgbm_pipeline.joblib
+      - key: THRESHOLD_CONFIG_PATH
+        value: /app/artifacts/metrics/threshold_config.json
