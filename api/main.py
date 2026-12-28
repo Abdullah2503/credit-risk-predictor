@@ -10,6 +10,8 @@ from typing import Any
 
 import joblib
 from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 from api.schemas import ApplicantRequest, HealthResponse, PredictionResponse, ReasonFactor
 from src.config import MODELS_DIR
@@ -59,6 +61,13 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
+    """Return 422 without echoing the input: it is applicant data, and NaN/Infinity cannot be sent as JSON."""
+    errors = [{"type": err["type"], "loc": list(err["loc"]), "msg": err["msg"]} for err in exc.errors()]
+    return JSONResponse(status_code=422, content={"detail": errors})
 
 
 @app.get("/")

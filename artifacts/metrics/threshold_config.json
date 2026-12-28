@@ -1,0 +1,145 @@
+{
+  "model_path": "artifacts/models/lgbm_pipeline.joblib",
+  "optimal_threshold": 0.086,
+  "cost_fn": 10.0,
+  "cost_fp": 1.0,
+  "cost_ratio_fn_to_fp": 10.0,
+  "theoretical_bayes_threshold": 0.0909,
+  "oof_rows": 120000,
+  "test_rows": 30000,
+  "oof_policies": {
+    "cost_optimal": {
+      "threshold": 0.086,
+      "tp": 5812,
+      "fp": 17785,
+      "tn": 94194,
+      "fn": 2209,
+      "total_cost": 39875.0,
+      "avg_cost_per_applicant": 0.33229166666666665,
+      "approval_rate": 0.8033583333333333,
+      "default_rate_among_approved": 0.022914224661058268,
+      "precision": 0.24630249608001017,
+      "recall": 0.7245979304326143,
+      "f1": 0.367638686823961
+    },
+    "naive_050": {
+      "threshold": 0.5,
+      "tp": 1466,
+      "fp": 964,
+      "tn": 111015,
+      "fn": 6555,
+      "total_cost": 66514.0,
+      "avg_cost_per_applicant": 0.5542833333333334,
+      "approval_rate": 0.97975,
+      "default_rate_among_approved": 0.05575401888236795,
+      "precision": 0.6032921810699589,
+      "recall": 0.18277022815110336,
+      "f1": 0.2805473160463114
+    },
+    "approve_all": {
+      "threshold": 1.01,
+      "tp": 0,
+      "fp": 0,
+      "tn": 111979,
+      "fn": 8021,
+      "total_cost": 80210.0,
+      "avg_cost_per_applicant": 0.6684166666666667,
+      "approval_rate": 1.0,
+      "default_rate_among_approved": 0.06684166666666666,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "test_policies": {
+    "cost_optimal": {
+      "threshold": 0.086,
+      "tp": 1483,
+      "fp": 4263,
+      "tn": 23732,
+      "fn": 522,
+      "total_cost": 9483.0,
+      "avg_cost_per_applicant": 0.3161,
+      "approval_rate": 0.8084666666666667,
+      "default_rate_among_approved": 0.02152222313845139,
+      "precision": 0.2580925861468848,
+      "recall": 0.7396508728179552,
+      "f1": 0.3826603018965295
+    },
+    "naive_050": {
+      "threshold": 0.5,
+      "tp": 407,
+      "fp": 272,
+      "tn": 27723,
+      "fn": 1598,
+      "total_cost": 16252.0,
+      "avg_cost_per_applicant": 0.5417333333333333,
+      "approval_rate": 0.9773666666666667,
+      "default_rate_among_approved": 0.05450018757886839,
+      "precision": 0.5994108983799705,
+      "recall": 0.2029925187032419,
+      "f1": 0.30327868852459017
+    },
+    "approve_all": {
+      "threshold": 1.01,
+      "tp": 0,
+      "fp": 0,
+      "tn": 27995,
+      "fn": 2005,
+      "total_cost": 20050.0,
+      "avg_cost_per_applicant": 0.6683333333333333,
+      "approval_rate": 1.0,
+      "default_rate_among_approved": 0.06683333333333333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "sensitivity_table": [
+    {
+      "cost_fn": 5.0,
+      "cost_fp": 1.0,
+      "ratio_fn_to_fp": 5.0,
+      "theoretical_bayes_threshold": 0.1667,
+      "optimal_threshold": 0.147,
+      "avg_cost_optimal": 0.2135,
+      "avg_cost_naive_050": 0.2812,
+      "approval_rate": 0.8812,
+      "default_rate_among_approved": 0.0305
+    },
+    {
+      "cost_fn": 10.0,
+      "cost_fp": 1.0,
+      "ratio_fn_to_fp": 10.0,
+      "theoretical_bayes_threshold": 0.0909,
+      "optimal_threshold": 0.086,
+      "avg_cost_optimal": 0.3323,
+      "avg_cost_naive_050": 0.5543,
+      "approval_rate": 0.8034,
+      "default_rate_among_approved": 0.0229
+    },
+    {
+      "cost_fn": 15.0,
+      "cost_fp": 1.0,
+      "ratio_fn_to_fp": 15.0,
+      "theoretical_bayes_threshold": 0.0625,
+      "optimal_threshold": 0.063,
+      "avg_cost_optimal": 0.4112,
+      "avg_cost_naive_050": 0.8274,
+      "approval_rate": 0.7454,
+      "default_rate_among_approved": 0.0187
+    },
+    {
+      "cost_fn": 20.0,
+      "cost_fp": 1.0,
+      "ratio_fn_to_fp": 20.0,
+      "theoretical_bayes_threshold": 0.0476,
+      "optimal_threshold": 0.048,
+      "avg_cost_optimal": 0.4745,
+      "avg_cost_naive_050": 1.1005,
+      "approval_rate": 0.6905,
+      "default_rate_among_approved": 0.016
+    }
+  ],
+  "cost_curve_path": "artifacts/metrics/threshold_cost_curve.png"
+}

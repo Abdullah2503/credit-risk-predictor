@@ -112,12 +112,12 @@ class TestFastAPIService(unittest.TestCase):
             self.assertEqual(len(low_data["top_reasons"]), 5)
             self.assertIn("not what causes default", low_data["explanation_note"])
 
-            # High-risk applicant (original Kaggle aliases + missing MonthlyIncome)
+            # High-risk applicant (original Kaggle aliases + missing MonthlyIncome, so debt is in dollars)
             high_payload = {
                 "RevolvingUtilizationOfUnsecuredLines": 1.15,
                 "age": 28,
                 "NumberOfTime30-59DaysPastDueNotWorse": 4,
-                "DebtRatio": 2400.0,
+                "monthly_debt": 2400.0,
                 "MonthlyIncome": None,
                 "NumberOfOpenCreditLinesAndLoans": 6,
                 "NumberOfTimes90DaysLate": 3,

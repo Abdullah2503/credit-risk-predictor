@@ -30,8 +30,9 @@ credit-risk/
 ├── tests/
 │   ├── test_data_and_baseline.py
 │   ├── test_features_and_train.py
+│   ├── test_api_validation.py
 │   └── test_threshold_explain_api.py
-├── artifacts/                   # Generated plots, metrics, and models (ignored by Git)
+├── artifacts/                   # Generated plots, metrics, and models (Git keeps only the two files the API serves from)
 │   ├── eda/
 │   ├── explain/
 │   ├── metrics/
@@ -65,7 +66,7 @@ credit-risk/
 # 6. Part 6: Global SHAP summary & example explanations
 .\.venv\Scripts\python.exe -m src.explain
 
-# 7. Run all unit & integration tests (13 tests)
+# 7. Run all unit & integration tests (24 tests)
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 
 # 8. Part 7: Serve API locally
@@ -141,6 +142,11 @@ Assuming **FN cost = 10** (approving a bad loan) and **FP cost = 1** (rejecting 
 
 Accepts either clean `snake_case` JSON keys or original Kaggle column aliases (`MonthlyIncome` and `NumberOfDependents` are optional).
 
+Input rules (anything else returns `422`):
+- Send exactly one of `debt_ratio` (monthly debt ÷ monthly income) or `monthly_debt` (dollars). Without a positive `monthly_income` a ratio is undefined, so `monthly_debt` is required. Raw Kaggle rows with no income already hold dollars in `DebtRatio`; send that value as `monthly_debt`.
+- Late-payment counts must be `0`–`95`. `96` and `98` are special codes in the training data, not counts.
+- Unknown or misspelled fields, `NaN`, and `Infinity` are rejected.
+
 ### Sample Request (`POST /predict`)
 ```json
 {
@@ -215,7 +221,8 @@ docker build -t credit-risk-predictor .
 docker run --rm -p 7860:7860 credit-risk-predictor
 ```
 
-- **Hugging Face Spaces (recommended free tier — 16 GB RAM):** Create a Space with **Docker** SDK and push the repo (`artifacts/models/lgbm_pipeline.joblib` and `artifacts/metrics/threshold_config.json` must be included or generated at build time, since `artifacts/` is gitignored). Listens on port `7860` by default.
+- **Hugging Face Spaces (recommended free tier — 16 GB RAM):** Create a Space with **Docker** SDK and push the repo. Listens on port `7860` by default.
+- **Model files:** `artifacts/models/lgbm_pipeline.joblib` and `artifacts/metrics/threshold_config.json` are committed so the image builds from a fresh clone. After retraining, commit both together, and keep the pinned versions in `requirements.txt` equal to the ones used for training.
 - **Render:** Use the included [`render.yaml`](render.yaml) Docker Blueprint (`PORT=10000`, `healthCheckPath: /health`).
 
 ## Roadmap
