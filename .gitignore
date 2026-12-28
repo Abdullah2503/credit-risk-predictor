@@ -1,8 +1,14 @@
-# Data & local artifacts (never commit raw datasets or trained binaries)
+# Data & local artifacts (only the two files the API serves from are committed)
 data/*.csv
 data/*.parquet
 data/*.zip
-artifacts/
+artifacts/*
+!artifacts/models/
+artifacts/models/*
+!artifacts/models/lgbm_pipeline.joblib
+!artifacts/metrics/
+artifacts/metrics/*
+!artifacts/metrics/threshold_config.json
 
 # Python / virtual environment
 .venv/

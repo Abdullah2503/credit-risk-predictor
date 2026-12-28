@@ -63,6 +63,14 @@ FEATURE_LABELS: dict[str, str] = {
 }
 
 
+def reason_label(feature: str, engineered_row: pd.Series) -> str:
+    """Lender-facing label for one applicant's reason, matched to what the feature means for them."""
+    # utilization * (late payments + 1) is plain utilization when no late payments are counted.
+    if feature == "utilization_x_delinquency" and float(engineered_row["total_past_due"]) == 0.0:
+        return "Overall revolving credit utilization"
+    return FEATURE_LABELS.get(feature, feature)
+
+
 def _extract_positive_shap(
     shap_values: Any,
     expected_value: Any,
@@ -127,7 +135,7 @@ class CreditRiskExplainer:
             top_reasons.append(
                 {
                     "feature": feat,
-                    "label": FEATURE_LABELS.get(feat, feat),
+                    "label": reason_label(feat, row_vals),
                     "value": round(f_val, 4),
                     "shap_value": round(s_val, 4),
                     "direction": "increases_risk" if s_val >= 0 else "decreases_risk",

@@ -17,13 +17,19 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 
-from src.config import METRICS_DIR, MODELS_DIR, RAW_FEATURES, TARGET_COL, TEST_DATA_PATH
+from src.config import METRICS_DIR, MODELS_DIR, PROJECT_ROOT, RAW_FEATURES, TARGET_COL, TEST_DATA_PATH
 from src.data import normalize_columns
 
 DEFAULT_COST_FN = 10.0  # Approving a borrower who defaults (false negative)
 DEFAULT_COST_FP = 1.0   # Rejecting a good borrower (false positive)
 THRESHOLD_CONFIG_PATH = METRICS_DIR / "threshold_config.json"
 OOF_PREDICTIONS_PATH = METRICS_DIR / "lgbm_oof_predictions.csv"
+
+
+def _portable_path(path: Path) -> str:
+    """Path relative to the project, so the committed config holds no machine-specific folders."""
+    resolved = Path(path).resolve()
+    return resolved.relative_to(PROJECT_ROOT).as_posix() if resolved.is_relative_to(PROJECT_ROOT) else resolved.name
 
 
 def evaluate_threshold(
@@ -247,7 +253,7 @@ def run_threshold_optimization(
     _plot_cost_curve(sweep_df, optimal_threshold, cost_fn, cost_fp, curve_path)
 
     config = {
-        "model_path": str(model_path),
+        "model_path": _portable_path(model_path),
         "optimal_threshold": round(optimal_threshold, 4),
         "cost_fn": cost_fn,
         "cost_fp": cost_fp,
@@ -258,7 +264,7 @@ def run_threshold_optimization(
         "oof_policies": oof_policies,
         "test_policies": test_policies,
         "sensitivity_table": sensitivity_table,
-        "cost_curve_path": str(curve_path),
+        "cost_curve_path": _portable_path(curve_path),
     }
 
     output_path = Path(output_path)
